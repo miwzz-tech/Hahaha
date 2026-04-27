@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>uyy</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial;
+      background-color: #ffc0cb; /* pink */
+      color: #c2185b; /* pink gelap */
+    }
+
+    .container {
+      background: #ffe4ec; /* pink lebih soft */
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    input {
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #c2185b;
+      color: #c2185b;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background-color: #c2185b;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Halo</h1>
+    <input type="text" id="nama" placeholder="Masukkan nama kamu">
+    <br>
+    <button onclick="lanjut()">Iya</button>
+  </div>
+
+  <script>
+    function lanjut() {
+      const nama = document.getElementById("nama").value;
+      if (!nama) {
+        alert("Isi nama dulu!");
+        return;
+      }
+
+      localStorage.setItem("namaUser", nama);
+      window.location.href = "Page1.html";
+    }
+  </script>
+
+</body>
+</html>
