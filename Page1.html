@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>apa yaa</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #ffc0cb;
+      padding: 20px;
+      color: #c2185b;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #ffe4ec;
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    .soal {
+      margin-bottom: 20px;
+    }
+
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      background-color: #c2185b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>pertanyaan</h2>
+
+  <div class="soal">
+    <p>1.apa yg dilakukan anda sekarang?</p>
+    <label><input type="radio" name="q1" value="3"> rebahan</label>
+    <label><input type="radio" name="q1" value="4"> mainan hp</label>
+    <label><input type="radio" name="q1" value="5"> mabur😂</label>
+  </div>
+
+  <div class="soal">
+    <p>2.apakah mood anda?</p>
+    <label><input type="radio" name="q2" value="Jakarta"> biasa bae</label>
+    <label><input type="radio" name="q2" value="Bandung"> ora apik</label>
+  </div>
+
+  <div class="soal">
+    <p>3.apakah anda napas?</p>
+    <label><input type="radio" name="q3" value="Biru"> ora</label>
+    <label><input type="radio" name="q3" value="Merah"> mboten</label>
+  </div>
+
+  <div class="soal">
+    <p>4.A=978 B=821 
+    A×B adalah?</p>
+    <label><input type="radio" name="q4" value="10"> mbuh</label>
+    <label><input type="radio" name="q4" value="8"> ora mikiri</label>
+  </div>
+
+  <div class="soal">
+    <p>5. Air berwarna?</p>
+    <label><input type="radio" name="q5" value="Bening">hideng</label>
+    <label><input type="radio" name="q5" value="Hitam"> Hitam</label>
+  </div>
+
+  <button onclick="kirim()">Kirim Jawaban</button>
+</div>
+
+<script>
+function kirim() {
+  const nama = localStorage.getItem("namaUser");
+
+  const data = {
+    nama: nama,
+    jawaban: {
+      q1: document.querySelector('input[name="q1"]:checked')?.value || null,
+      q2: document.querySelector('input[name="q2"]:checked')?.value || null,
+      q3: document.querySelector('input[name="q3"]:checked')?.value || null,
+      q4: document.querySelector('input[name="q4"]:checked')?.value || null,
+      q5: document.querySelector('input[name="q5"]:checked')?.value || null
+    }
+  };
+
+  const json = JSON.stringify(data, null, 2);
+  const blob = new Blob([json], { type: "application/json" });
+
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = nama + ".json";
+  a.click();
+}
+</script>
+
+</body>
+</html>
